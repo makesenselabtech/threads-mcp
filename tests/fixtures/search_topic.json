@@ -1,0 +1,311 @@
+{
+ "success": true,
+ "platform": "threads",
+ "endpoint": "/v1/threads/search",
+ "data": {
+  "items": [
+   {
+    "post": {
+     "id": "1000000000984763",
+     "url": "https://www.threads.com/@person2/post/EX784851",
+     "content": {
+      "text": "Короткий пример без вопроса.",
+      "media_urls": "https://example.test/media.jpg",
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "person2",
+      "display_name": "Display Name",
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 83,
+      "comments": 4,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-11-18T04:25:50.000Z",
+     "ext": {
+      "author_id": "1000000000149164",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": "en",
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": null,
+     "content_category": null,
+     "estimated_reach": null,
+     "relevance": null,
+     "labels": {
+      "sponsored": {
+       "p": 0.01,
+       "disclosed": false,
+       "undisclosed": false,
+       "brand": null
+      },
+      "intent": {
+       "label": "other",
+       "confidence": 0.85,
+       "buyer": false,
+       "seller": 0.06,
+       "fits_offer": null,
+       "urgency": 0.03
+      },
+      "niche": {
+       "label": null,
+       "confidence": null,
+       "taxonomy": "sc-niche-v1"
+      }
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000153606",
+     "url": "https://www.threads.com/@person3/post/EX389111",
+     "content": {
+      "text": "Третий пример: два предложения. Вот второе!",
+      "media_urls": "https://example.test/media.jpg",
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "person3",
+      "display_name": "Display Name",
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 13,
+      "comments": 2,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-10-06T02:36:07.000Z",
+     "ext": {
+      "author_id": "1000000000508730",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": "en",
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": "Negocios",
+      "reshare_count": null,
+      "topic_tag_id": "18399530308008787",
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": null,
+     "content_category": "other",
+     "estimated_reach": null,
+     "relevance": null,
+     "labels": {
+      "sponsored": {
+       "p": 0.01,
+       "disclosed": false,
+       "undisclosed": false,
+       "brand": null
+      },
+      "intent": {
+       "label": "other",
+       "confidence": 0.89,
+       "buyer": false,
+       "seller": 0.05,
+       "fits_offer": null,
+       "urgency": 0.06
+      },
+      "niche": {
+       "label": null,
+       "confidence": null,
+       "taxonomy": "sc-niche-v1"
+      }
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000112849",
+     "url": "https://www.threads.com/@person4/post/EX222767",
+     "content": {
+      "text": "Example in English, number 7.",
+      "media_urls": "https://example.test/media.jpg",
+      "thumbnail_url": "https://example.test/media.jpg",
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "person4",
+      "display_name": "Display Name",
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": true
+     },
+     "engagement": {
+      "views": null,
+      "likes": 82,
+      "comments": 7,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2025-01-17T17:04:05.000Z",
+     "ext": {
+      "author_id": "1000000000703180",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": "en",
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": 1,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": null,
+     "content_category": "other",
+     "estimated_reach": null,
+     "relevance": null,
+     "labels": {
+      "sponsored": {
+       "p": 0.01,
+       "disclosed": false,
+       "undisclosed": false,
+       "brand": null
+      },
+      "intent": {
+       "label": "other",
+       "confidence": 0.86,
+       "buyer": false,
+       "seller": 0.06,
+       "fits_offer": null,
+       "urgency": 0.07
+      },
+      "niche": {
+       "label": null,
+       "confidence": null,
+       "taxonomy": "sc-niche-v1"
+      }
+     }
+    }
+   }
+  ],
+  "next_cursor": "sc.example_cursor",
+  "total": null,
+  "relevance": {
+   "mode": "score",
+   "topic_source": "query",
+   "rows": 20,
+   "scored": 9,
+   "cached": 9,
+   "kept": 20,
+   "dropped": 0,
+   "dropped_ids": [],
+   "unjudged": 0,
+   "too_short": 11,
+   "threshold": 0.5,
+   "extra_credits": 0,
+   "methodology_version": "relevance/2",
+   "origin": "default",
+   "pending": 0,
+   "pending_ids": [],
+   "skip_reason": null,
+   "retry_after_seconds": null,
+   "status": "complete"
+  },
+  "labels": {
+   "presets": [
+    "sponsored",
+    "intent",
+    "niche"
+   ],
+   "rows": 20,
+   "labelled": 20,
+   "cached": 20,
+   "skipped": 0,
+   "unjudged": 0,
+   "dropped": 0,
+   "dropped_ids": [],
+   "extra_credits": 0,
+   "methodology_version": "labels/1",
+   "mode": "default",
+   "status": "complete",
+   "pending": 0,
+   "pending_ids": [],
+   "skip_reason": null,
+   "retry_after_seconds": null
+  },
+  "dropped": 0
+ },
+ "credits_used": 1,
+ "request_id": "req_example",
+ "cached": false,
+ "pagination": {
+  "next_cursor": "sc.example_cursor",
+  "has_more": true,
+  "page_size": 20,
+  "typical_page_size": 15,
+  "next_page_credits": 1
+ },
+ "credits_remaining": 14296,
+ "meta": {
+  "hint": {
+   "code": "search_repeat",
+   "method": "POST",
+   "path": "/v1/prism/discover",
+   "message": "You ran this search on an earlier visit. To have it run for you, POST /v1/prism/discover with {\"query\": \"business\", \"platforms\": [\"threads\"], \"schedule\": {\"every\": \"1d\", \"max_credits_per_run\": <the dry run's figure>}}: each run delivers only rows earlier runs did not, creating the schedule is free, and each run bills only what it collects, up to max_credits_per_run (send \"dry_run\": true first to price it, free). To keep polling this endpoint yourself, send the same seen=<id> each time and the rows this account already received under that id are dropped, with the page price falling by the share of repeats. start_date limits the search to recent posts."
+  }
+ }
+}

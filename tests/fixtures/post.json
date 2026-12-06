@@ -1,0 +1,65 @@
+{
+ "success": true,
+ "platform": "threads",
+ "endpoint": "/v1/threads/post",
+ "data": {
+  "post": {
+   "id": "1000000000829278",
+   "url": "https://www.threads.com/@exampleuser/post/EX791447",
+   "content": {
+    "text": "Короткий пример без вопроса.",
+    "media_urls": null,
+    "thumbnail_url": null,
+    "duration_seconds": null
+   },
+   "author": {
+    "username": "exampleuser",
+    "display_name": "Display Name",
+    "avatar_url": "https://example.test/media.jpg",
+    "verified": false
+   },
+   "engagement": {
+    "views": 105,
+    "likes": 2,
+    "comments": 3,
+    "shares": 0,
+    "saves": null
+   },
+   "flags": {
+    "nsfw": null,
+    "spoiler": null,
+    "pinned": false,
+    "deleted": false
+   },
+   "published_at": "2026-12-04T18:00:27.000Z",
+   "ext": {
+    "in_reply_to_id": null,
+    "in_reply_to_username": null,
+    "in_reply_to_url": null,
+    "in_reply_to_published_at": null,
+    "content_language": null,
+    "reply_control": "everyone",
+    "published_at_epoch": 1,
+    "sponsored_disclosed": false,
+    "hashtags": null,
+    "mentions": null,
+    "quote_count": 0,
+    "is_edited": false,
+    "topic_tag": null,
+    "reshare_count": null,
+    "topic_tag_id": null,
+    "alt_text": null
+   }
+  },
+  "computed": {
+   "engagement_rate": 0.047619,
+   "language": "ru",
+   "content_category": "other",
+   "estimated_reach": 126
+  }
+ },
+ "credits_used": 1,
+ "request_id": "req_example",
+ "cached": false,
+ "credits_remaining": 14297
+}

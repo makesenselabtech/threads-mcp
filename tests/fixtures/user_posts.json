@@ -1,0 +1,470 @@
+{
+ "success": true,
+ "platform": "threads",
+ "endpoint": "/v1/threads/user/posts",
+ "data": {
+  "items": [
+   {
+    "post": {
+     "id": "1000000000829278",
+     "url": "https://www.threads.com/@exampleuser/post/EX872780",
+     "content": {
+      "text": "Короткий пример без вопроса.",
+      "media_urls": null,
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 2,
+      "comments": 3,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-04T18:00:27.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": "ru",
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": null,
+      "metric": "likes",
+      "reason": "too_young",
+      "peers": null
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000902785",
+     "url": "https://www.threads.com/@exampleuser/post/EX912367",
+     "content": {
+      "text": "Третий пример: два предложения. Вот второе!",
+      "media_urls": null,
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-04T12:00:47.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": "bg",
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": null,
+      "metric": "likes",
+      "reason": "too_young",
+      "peers": null
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000408550",
+     "url": "https://www.threads.com/@exampleuser/post/EX65130",
+     "content": {
+      "text": "Example in English, number 3.",
+      "media_urls": null,
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 3,
+      "comments": 0,
+      "shares": 1,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-03T16:00:51.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": "ru",
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": 1.2,
+      "metric": "likes",
+      "reason": null,
+      "peers": 4
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000650109",
+     "url": "https://www.threads.com/@exampleuser/post/EX492243",
+     "content": {
+      "text": "Пример текста поста номер 4?",
+      "media_urls": null,
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-02T18:00:29.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": "ru",
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": 1.6,
+      "metric": "likes",
+      "reason": null,
+      "peers": 4
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000157888",
+     "url": "https://www.threads.com/@exampleuser/post/EX595759",
+     "content": {
+      "text": "Короткий пример без вопроса.",
+      "media_urls": null,
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 1,
+      "comments": 3,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-02T12:00:53.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": "ru",
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": 0.33,
+      "metric": "likes",
+      "reason": null,
+      "peers": 4
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000692345",
+     "url": "https://www.threads.com/@exampleuser/post/EX926319",
+     "content": {
+      "text": "Третий пример: два предложения. Вот второе!",
+      "media_urls": null,
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 2,
+      "comments": 3,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-01T17:59:58.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": null,
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": "ru",
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": 0.67,
+      "metric": "likes",
+      "reason": null,
+      "peers": 4
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "1000000000857232",
+     "url": "https://www.threads.com/@exampleuser/post/EX432299",
+     "content": {
+      "text": "Example in English, number 7.",
+      "media_urls": "https://example.test/media.jpg",
+      "thumbnail_url": null,
+      "duration_seconds": null
+     },
+     "author": {
+      "username": "exampleuser",
+      "display_name": null,
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "views": null,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saves": null
+     },
+     "flags": {
+      "nsfw": null,
+      "spoiler": null,
+      "pinned": false,
+      "deleted": false
+     },
+     "published_at": "2026-12-01T07:47:12.000Z",
+     "ext": {
+      "author_id": "1000000000646552",
+      "in_reply_to_id": null,
+      "in_reply_to_username": null,
+      "in_reply_to_url": null,
+      "in_reply_to_published_at": null,
+      "content_language": null,
+      "reply_control": "everyone",
+      "published_at_epoch": 1,
+      "sponsored_disclosed": false,
+      "hashtags": null,
+      "mentions": null,
+      "quote_count": 0,
+      "is_edited": false,
+      "topic_tag": null,
+      "reshare_count": null,
+      "topic_tag_id": "18544041550025307",
+      "alt_text": null
+     }
+    },
+    "computed": {
+     "engagement_rate": null,
+     "language": null,
+     "content_category": "other",
+     "estimated_reach": null,
+     "vs_creator": {
+      "ratio": 1.2,
+      "metric": "likes",
+      "reason": null,
+      "peers": 4
+     }
+    }
+   }
+  ],
+  "total": null,
+  "creator_baseline": {
+   "baseline": null,
+   "reason": "fewer_than_eight",
+   "rows_used": 5,
+   "reposts_excluded": 0,
+   "cadence": "measured"
+  },
+  "dropped": 0
+ },
+ "credits_used": 1,
+ "request_id": "req_example",
+ "cached": false,
+ "pagination": {
+  "next_cursor": null,
+  "has_more": false,
+  "page_size": 7,
+  "typical_page_size": null,
+  "next_page_credits": null
+ },
+ "credits_remaining": 14299
+}

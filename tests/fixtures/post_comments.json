@@ -1,0 +1,234 @@
+{
+ "success": true,
+ "platform": "threads",
+ "endpoint": "/v1/threads/post/comments",
+ "data": {
+  "items": [
+   {
+    "comment": {
+     "id": "1000000000679738",
+     "url": "https://www.threads.com/@person1/post/EX952541",
+     "parent_id": null,
+     "post_id": "1000000000829278",
+     "text": "Третий пример: два предложения. Вот второе!",
+     "author": {
+      "username": "person1",
+      "display_name": "Display Name",
+      "avatar_url": "https://example.test/media.jpg",
+      "verified": false
+     },
+     "engagement": {
+      "likes": 0,
+      "replies": 1
+     },
+     "flags": {
+      "pinned": null,
+      "deleted": false,
+      "liked_by_creator": null
+     },
+     "published_at": "2026-12-04T18:54:09.000Z",
+     "ext": {
+      "published_at_epoch": 1,
+      "reply_level": null
+     }
+    },
+    "computed": {
+     "language": "ru",
+     "country": null,
+     "labels": {
+      "sentiment": {
+       "level": 2,
+       "score_0_1": 0.44,
+       "confidence": 0.7
+      },
+      "question": {
+       "p": 0.03
+      },
+      "purchase_intent": {
+       "p": 0.01
+      },
+      "complaint": {
+       "p": 0.02
+      }
+     }
+    }
+   }
+  ],
+  "total": 2,
+  "labels": {
+   "presets": [
+    "sentiment",
+    "question",
+    "purchase_intent",
+    "complaint"
+   ],
+   "rows": 1,
+   "labelled": 1,
+   "cached": 0,
+   "skipped": 0,
+   "unjudged": 0,
+   "dropped": 0,
+   "dropped_ids": [],
+   "extra_credits": 0,
+   "methodology_version": "labels/1",
+   "mode": "default",
+   "status": "complete",
+   "pending": 0,
+   "pending_ids": [],
+   "skip_reason": null,
+   "retry_after_seconds": null
+  },
+  "label_share": {
+   "policy_version": "share/1",
+   "presets": {
+    "question": {
+     "n": 1,
+     "counted": 0,
+     "abstained": 0,
+     "share": null,
+     "low": 0,
+     "high": 0.7301,
+     "receipts": [],
+     "policy_version": "share/1",
+     "too_few": true,
+     "at_cut": 0,
+     "nulls": 0,
+     "low_confidence": 0
+    },
+    "purchase_intent": {
+     "n": 1,
+     "counted": 0,
+     "abstained": 0,
+     "share": null,
+     "low": 0,
+     "high": 0.7301,
+     "receipts": [],
+     "policy_version": "share/1",
+     "too_few": true,
+     "at_cut": 0,
+     "nulls": 0,
+     "low_confidence": 0
+    },
+    "complaint": {
+     "n": 1,
+     "counted": 0,
+     "abstained": 0,
+     "share": null,
+     "low": 0,
+     "high": 0.7301,
+     "receipts": [],
+     "policy_version": "share/1",
+     "too_few": true,
+     "at_cut": 0,
+     "nulls": 0,
+     "low_confidence": 0
+    },
+    "sentiment": {
+     "positive": {
+      "n": 1,
+      "counted": 0,
+      "abstained": 0,
+      "share": null,
+      "low": 0,
+      "high": 0.7301,
+      "receipts": [],
+      "policy_version": "share/1",
+      "too_few": true,
+      "at_cut": 0,
+      "nulls": 0,
+      "low_confidence": 0
+     },
+     "neutral": {
+      "n": 1,
+      "counted": 1,
+      "abstained": 0,
+      "share": null,
+      "low": 0.2699,
+      "high": 1,
+      "receipts": [
+       {
+        "id": "1000000000679738",
+        "text": "Example in English, number 3."
+       }
+      ],
+      "policy_version": "share/1",
+      "too_few": true,
+      "at_cut": 1,
+      "nulls": 0,
+      "low_confidence": 0
+     },
+     "negative": {
+      "n": 1,
+      "counted": 0,
+      "abstained": 0,
+      "share": null,
+      "low": 0,
+      "high": 0.7301,
+      "receipts": [],
+      "policy_version": "share/1",
+      "too_few": true,
+      "at_cut": 0,
+      "nulls": 0,
+      "low_confidence": 0
+     }
+    }
+   }
+  },
+  "comment_language": {
+   "policy_version": "share/1",
+   "n": 1,
+   "abstained": 0,
+   "judged_by": {
+    "script": 0,
+    "detector": 1,
+    "choice": 0
+   },
+   "shares": {
+    "ru": {
+     "n": 1,
+     "counted": 1,
+     "abstained": 0,
+     "share": null,
+     "low": 0.2699,
+     "high": 1,
+     "receipts": [
+      {
+       "id": "1000000000679738",
+       "text": "Пример текста номер 4?"
+      }
+     ],
+     "policy_version": "share/1",
+     "too_few": true
+    }
+   }
+  },
+  "comment_recency": {
+   "policy_version": "d09-1",
+   "n": 1,
+   "counted": 1,
+   "abstained": 0,
+   "share_last_24h": 0,
+   "share_later_half": null,
+   "too_few": true,
+   "stage": "unknown",
+   "order": "default",
+   "recent_share_is_floor": true,
+   "receipts": []
+  },
+  "dropped": 1,
+  "_warnings": [
+   "validation_gate: dropped 1 item(s) that failed canonical schema"
+  ]
+ },
+ "credits_used": 1,
+ "request_id": "req_example",
+ "cached": false,
+ "pagination": {
+  "next_cursor": null,
+  "has_more": false,
+  "page_size": 1,
+  "typical_page_size": null,
+  "next_page_credits": null
+ },
+ "credits_remaining": 14298
+}
