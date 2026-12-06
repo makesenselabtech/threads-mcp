@@ -42,7 +42,7 @@ MCP-сервер, который позволяет Claude (или другом�
 
 ## Наборы инструментов
 
-Один сервер, четыре набора. По умолчанию все; можно выбрать часть: `"env": {"THREADS_TOOLSETS": "research,comments"}` или `threads-mcp --toolsets research`.
+Один сервер, шесть наборов. По умолчанию все; можно выбрать часть: `"env": {"THREADS_TOOLSETS": "research,comments"}` или `threads-mcp --toolsets research`.
 
 | Набор | Инструменты | Для чего |
 |---|---|---|
@@ -50,9 +50,19 @@ MCP-сервер, который позволяет Claude (или другом�
 | `accounts` | `threads_search_users`, `threads_enrich_authors` | подписчики и био |
 | `comments` | `threads_comment_context` | материал для комментария в выбранном стиле |
 | `writing` | `threads_post_brief`, `threads_style_profile` | материал для новых постов в выбранном стиле |
+| `leads` | `threads_leads_collect`, `threads_leads_summary` | комментаторы под топ-постами темы → одна плоская Excel-база лидов |
+| `news` | `threads_news_fetch`, `threads_trends_now`, `threads_news_sources` | бесплатные новостные ленты как поводы для постов (AI по-английски; Сербия по числу изданий) |
 
 Бесплатные помощники в каждом сервере (по одному): `threads_balance`, `threads_price_list`, `threads_capabilities`.
-Каждый набор можно запускать отдельно: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`.
+Каждый набор можно запускать отдельно: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`, `threads-mcp-leads`, `threads-mcp-news`.
+
+### Новости (бесплатно)
+
+`threads_news_fetch(block, days, keywords, min_outlets)` читает публичные RSS/Atom-ленты без ключа и без кредитов и возвращает самые сильные истории за выбранный вами период со ссылками на источники. Блок `ai`: английские источники (Hugging Face, OpenAI, Google DeepMind, Google AI, MIT Technology Review, TechCrunch AI, The Decoder, Berkeley AI Research, arXiv cs.AI/CL/LG, Hacker News с очками). Блок `serbia`: N1, B92, Blic, Danas, Politika, Telegraf, Nova.rs, Kurir, RTS; **сила истории = сколько разных изданий о ней написали** (одно событие под похожими заголовками группируется, кириллица и латиница сравниваются как равные). Модель переводит заголовки и вместе с `threads_style_profile` пишет черновики постов в выбранном стиле, беря факты только из найденных материалов и указывая ссылки. `threads_trends_now(geo)` отдельный бесплатный источник: Google Trends «сейчас в тренде» для страны (около 10 запросов, которые люди ищут прямо сейчас, с округлённым числом и до 3 статей-объяснений). Это срез на сейчас, он ни с чем не сравнивается; используйте его как контекст для лёгких постов на привлечение внимания. `threads_news_sources` показывает, добавляет и убирает источники (хранятся в `news_sources.json` в папке данных). Читаются только публичные http(s)-адреса. В лентах лежат лишь последние материалы, поэтому длинный период может быть неполным.
+
+### База лидов (Excel)
+
+`threads_leads_collect(campaign, days, query | topic_tag, ...)` берёт самые популярные посты темы за выбранный вами период, собирает всех, кто под ними комментировал, и **дописывает** их в один Excel-файл (один плоский лист, одна строка на комментарий: ник, ссылка на профиль, текст и ссылка на комментарий, лайки, `purchase_intent`, пост, кампания, даты, `status`, `notes`). Повторный запуск добавляет только новые комментарии; ваши `status` и `notes` не перезаписываются и следуют за человеком; колонки можно переставлять и добавлять свои. Нужна необязательная поддержка Excel: `pip install 'threads-socialcrawl-mcp[xlsx]'` (с uvx: `--with openpyxl`). Файл `leads.xlsx` лежит в папке данных, путь меняется через `THREADS_LEADS_FILE`. Это публичные комментарии реальных людей: храните файл приватно и до любых контактов проверьте правила Threads и местный закон о персональных данных.
 
 ### Режимы поиска
 
@@ -91,7 +101,7 @@ MCP-сервер, который позволяет Claude (или другом�
 | Переменная | Значение |
 |---|---|
 | `SOCIALCRAWL_API_KEY` | ваш ключ SocialCrawl (обязательно) |
-| `THREADS_TOOLSETS` | подмножество `research,accounts,comments,writing` через запятую (по умолчанию все) |
+| `THREADS_TOOLSETS` | подмножество `research,accounts,comments,writing,leads,news` через запятую (по умолчанию все) |
 | `THREADS_CONFIRM` | `1` (по умолчанию) спрашивать перед платным вызовом, `0` не спрашивать |
 | `THREADS_HELPERS` | `1` добавляет balance/price/capabilities в одиночный сервер accounts, comments или writing |
 | `THREADS_DATA_DIR` | папка для выгрузок и кэшей |

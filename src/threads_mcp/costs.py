@@ -84,9 +84,9 @@ def estimate_cost(
             f"niche hashtags trigger it: then every page is coverage=full, about {niche_typ} credits in total"))
 
     search_lines = list(lines)
-    s_lo = sum(l["min"] for l in search_lines)
-    s_typ = sum(l["typical"] for l in search_lines)
-    s_hi = sum(l["max"] for l in search_lines)
+    s_lo = sum(ln["min"] for ln in search_lines)
+    s_typ = sum(ln["typical"] for ln in search_lines)
+    s_hi = sum(ln["max"] for ln in search_lines)
     cap_note = None
     if plan.max_credits:
         if s_hi > plan.max_credits:

@@ -21,6 +21,15 @@ _CAN = {
         "Take the most engaging posts (likes + comments) of a topic inside a date window the user sets, plus the voice of any account, and let the model draft 3-5 new posts that differ in angle and tone.",
         "Measure a voice on its own (threads_style_profile): length, openings, questions, emoji, format.",
     ],
+    "leads": [
+        "Find the most popular posts of a topic in a window the user sets and save everyone who commented under them to ONE flat Excel file (username, profile and comment links, comment text, likes, purchase_intent, post, campaign, status, notes).",
+        "Re-runs only add new comments; the user's own status and notes are kept and follow the person. Summary of the file is free (threads_leads_summary).",
+    ],
+    "news": [
+        "Read free RSS news feeds (no credits): block 'ai' = English AI sources (lab blogs, tech press, arXiv, Hacker News with points); block 'serbia' = Serbian outlets, where a story's strength is how many different outlets covered it.",
+        "Google Trends 'trending now' for a country (threads_trends_now, free): what people search for right now, as context for light attention-grabbing posts. A separate source, not compared with the news.",
+        "Return the strongest stories of a window the user sets, with source links; the model translates headlines and uses them as the occasion for a post (with threads_style_profile for the voice). Sources are editable (threads_news_sources).",
+    ],
     "authors": [
         "Rank authors of found posts by total likes + comments and export them.",
         "Look up followers and bio of top authors (about 3 credits each).",
@@ -44,6 +53,9 @@ _ROUTES = {
     "a specific hashtag": ["threads_search_hashtag; add target_matches and min_engagement to get the best posts."],
     "what is popular today": ["threads_top_posts for a topic with days=1 (posts plus their top replies)."],
     "comment under a found post": ["threads_comment_context with style_handle (whose voice?), then choose a tone."],
+    "collect people from comments (lead base)": ["threads_leads_collect: ask the campaign label, the window in days and what to search; words = real keyword search (3 credits per post), tags are cheap; plus 1 credit per post for its comments. Appends to the Excel file."],
+    "light attention-grabbing post from what is trending": ["threads_trends_now (free): ask the country code (e.g. RS); it is a snapshot of now, not a window; then ask whose style and use threads_style_profile; 3-5 light non-expert drafts, facts only from the linked articles."],
+    "post from the news": ["threads_news_fetch (free): ask the block (ai or serbia) and the window in days; then ask whose style and use threads_style_profile (1 credit, cached 24 h) for the voice; write 3-5 drafts; cite the source links, facts only from the items."],
     "write a new post from top posts": ["threads_post_brief: ask whose style, the date window and what to search; words search is real keyword search (3 credits per post), tag searches are cheap; then 3-5 drafts differing in angle and tone."],
 }
 _PRICES = "see threads_price_list; every paid call is priced first and needs the user's yes"
@@ -54,12 +66,16 @@ _TOOLSETS = {
     "accounts": "find accounts, followers and bios",
     "comments": "draft comments in a chosen account's style",
     "writing": "draft new posts from the top posts of a topic in a window you choose, in a chosen account's style",
+    "leads": "collect the commenters under top posts into an Excel lead base",
+    "news": "free news feeds (AI in English, Serbia by number of outlets) as occasions for posts",
 }
-_SCOPE_KEYS = {"research": ("search",), "accounts": ("authors",), "comments": ("comments",), "writing": ("writing",)}
+_SCOPE_KEYS = {"research": ("search",), "accounts": ("authors",), "comments": ("comments",), "writing": ("writing",), "leads": ("leads",), "news": ("news",)}
 _SCOPE_ROUTES = {
     "research": ("abstract phrase (e.g. 'burnout')", "a specific hashtag", "what is popular today"),
     "comments": ("comment under a found post",),
     "writing": ("write a new post from top posts",),
+    "leads": ("collect people from comments (lead base)",),
+    "news": ("post from the news", "light attention-grabbing post from what is trending"),
     "accounts": (),
 }
 

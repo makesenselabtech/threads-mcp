@@ -18,7 +18,7 @@ import json
 import os
 import sys
 from importlib.metadata import PackageNotFoundError, version
-from typing import Sequence
+from collections.abc import Sequence
 
 from threads_mcp import settings
 from threads_mcp.mcp_common import TOOLSET_MODULES, build_server, run
@@ -110,4 +110,4 @@ def cli() -> None:
     raise SystemExit(main())
 
 
-main_research, main_accounts, main_comments, main_writing = (_single(t) for t in ("research", "accounts", "comments", "writing"))
+main_research, main_accounts, main_comments, main_writing, main_leads, main_news = (_single(t) for t in ("research", "accounts", "comments", "writing", "leads", "news"))

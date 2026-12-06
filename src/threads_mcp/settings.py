@@ -30,14 +30,16 @@ def _default_data_dir() -> Path:
 
 
 DATA_DIR = Path(os.environ.get("THREADS_DATA_DIR") or _default_data_dir())
+LEADS_FILE = Path(os.environ.get("THREADS_LEADS_FILE") or DATA_DIR / "leads.xlsx")   # the Excel lead base (one file for all campaigns)
 
-# --- SocialCrawl Threads endpoints -------------------------------------------
-SEARCH_URL = "https://www.socialcrawl.dev/v1/threads/search"                  # public posts matching a keyword or phrase
-POST_COMMENTS_URL = "https://www.socialcrawl.dev/v1/threads/post/comments"    # replies on one post
-POST_URL = "https://www.socialcrawl.dev/v1/threads/post"                          # one post in full (a reply is a post too)
-USER_POSTS_URL = "https://www.socialcrawl.dev/v1/threads/user/posts"                # a profile's recent own posts
-SEARCH_USERS_URL = "https://www.socialcrawl.dev/v1/threads/search/users"      # accounts matching a term
-BALANCE_URL = "https://www.socialcrawl.dev/v1/credits/balance"                # account balance, costs 0 credits
+# --- SocialCrawl endpoints -----------------------------------------------------
+BASE_URL = os.environ.get("SOCIALCRAWL_BASE_URL", "https://www.socialcrawl.dev").rstrip("/")   # override for a proxy or a mock server
+SEARCH_URL = f"{BASE_URL}/v1/threads/search"                  # public posts matching a keyword or phrase
+POST_COMMENTS_URL = f"{BASE_URL}/v1/threads/post/comments"    # replies on one post
+POST_URL = f"{BASE_URL}/v1/threads/post"                      # one post in full (a reply is a post too)
+USER_POSTS_URL = f"{BASE_URL}/v1/threads/user/posts"          # a profile's recent own posts
+SEARCH_USERS_URL = f"{BASE_URL}/v1/threads/search/users"      # accounts matching a term
+BALANCE_URL = f"{BASE_URL}/v1/credits/balance"                # account balance, costs 0 credits
 
 # --- HTTP behaviour ----------------------------------------------------------
 TIMEOUT = 45             # seconds per request; large pages (limit 50-100) were seen to take 17s+ and sometimes exceed 30s

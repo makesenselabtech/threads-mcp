@@ -10,7 +10,7 @@ from typing import Any
 
 from threads_mcp.client import search_users
 from threads_mcp.costs import estimate_enrich, estimate_users
-from threads_mcp.mcp_common import API_KEY, TOOL_ERRORS, error_payload, gated, Toolset
+from threads_mcp.mcp_common import API_KEY, error_payload, gated, Toolset
 from threads_mcp.search import enrich_authors
 
 logger = logging.getLogger(__name__)
@@ -53,11 +53,3 @@ def threads_search_users(query: str, limit: int = 12, include: str = "", confirm
     """
     return gated("threads_search_users", lambda: estimate_users(limit=limit, profile=include == "profile"),
                   lambda: search_users(API_KEY, query, limit=limit, include=include), confirmed=confirmed)
-
-
-def main() -> None:
-    run_server(build_server(["accounts"], name="threads-accounts"))
-
-
-if __name__ == "__main__":
-    main()

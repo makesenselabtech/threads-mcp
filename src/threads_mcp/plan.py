@@ -14,6 +14,7 @@ from datetime import date
 MAX_PAGES_CAP = 50           # hard ceiling on pages per search term, per call
 AUTO_PAGES = 20              # pages used when target_matches is set but max_pages is not
 DEFAULT_MAX_CREDITS = 500    # per-call spending guard; 0 = unlimited
+COMMENTS_WINDOW = 50         # the replies endpoint has one fixed window of at most 50 comments (no cursor)
 MAX_LIMIT = 100              # API maximum posts per request
 FULL_MAX_LIMIT = 50          # API maximum with coverage="full"
 FULL_CREDITS_PER_POST = 3    # coverage="full" price

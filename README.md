@@ -42,7 +42,7 @@ If you installed with `pip`, use `threads-mcp` as the command (no `uvx`).
 
 ## Toolsets
 
-One server, four toolsets. Run all (default) or pick some: `"env": {"THREADS_TOOLSETS": "research,comments"}` or `threads-mcp --toolsets research`.
+One server, six toolsets. Run all (default) or pick some: `"env": {"THREADS_TOOLSETS": "research,comments"}` or `threads-mcp --toolsets research`.
 
 | Toolset | Tools | What it is for |
 |---|---|---|
@@ -50,9 +50,19 @@ One server, four toolsets. Run all (default) or pick some: `"env": {"THREADS_TOO
 | `accounts` | `threads_search_users`, `threads_enrich_authors` | followers and bios |
 | `comments` | `threads_comment_context` | material for a comment in a chosen voice |
 | `writing` | `threads_post_brief`, `threads_style_profile` | material for new posts in a chosen voice |
+| `leads` | `threads_leads_collect`, `threads_leads_summary` | commenters under the top posts of a topic → one flat Excel lead base |
+| `news` | `threads_news_fetch`, `threads_trends_now`, `threads_news_sources` | free news feeds as occasions for posts (AI in English; Serbia by number of outlets) |
 
 Free helpers in every server (once per server): `threads_balance`, `threads_price_list`, `threads_capabilities`.
-Each toolset can also run alone: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`.
+Each toolset can also run alone: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`, `threads-mcp-leads`, `threads-mcp-news`.
+
+### News feeds (free)
+
+`threads_news_fetch(block, days, keywords, min_outlets)` reads public RSS/Atom feeds, no key and no credits, and returns the strongest stories of a window you choose, with source links. Block `ai`: English sources (Hugging Face, OpenAI, Google DeepMind, Google AI, MIT Technology Review, TechCrunch AI, The Decoder, Berkeley AI Research, arXiv cs.AI/CL/LG, Hacker News with points). Block `serbia`: N1, B92, Blic, Danas, Politika, Telegraf, Nova.rs, Kurir, RTS; **a story's strength is how many different outlets wrote about it** (same event under similar headlines is grouped, Cyrillic and Latin compare equal). The model translates headlines and, with `threads_style_profile`, writes post drafts in a chosen voice using facts only from the items and citing the links. `threads_trends_now(geo)` is a separate free source: Google Trends 'trending now' for a country (about 10 searches people make right now, with rounded counts and up to 3 explaining articles). It is a snapshot, not compared with the news; use it as context for light, attention-grabbing posts. `threads_news_sources` lists, adds or removes sources for you (stored in `news_sources.json` in the data folder). Only public http(s) hosts are fetched. Feeds hold only their latest items, so a long window can be incomplete.
+
+### Lead base (Excel)
+
+`threads_leads_collect(campaign, days, query | topic_tag, ...)` takes the most popular posts of a topic in a window you choose, collects everyone who commented under them and **appends** them to one Excel file (one flat sheet, one row per comment: username, profile link, comment text and link, likes, `purchase_intent`, post, campaign, dates, `status`, `notes`). Re-runs add only new comments; your `status`/`notes` are never overwritten and follow the person; you may reorder columns or add your own. Needs the optional Excel support: `pip install 'threads-socialcrawl-mcp[xlsx]'` (with uvx: `--with openpyxl`). The file is `leads.xlsx` in the data folder; change it with `THREADS_LEADS_FILE`. These are public comments of real people: keep the file private and check the rules of Threads and your local data-protection law before contacting anyone.
 
 ### Search modes
 
@@ -91,10 +101,11 @@ Tag search about 1-2 per page · words search 3 per post · a post's replies 1 �
 | Variable | Meaning |
 |---|---|
 | `SOCIALCRAWL_API_KEY` | your SocialCrawl key (required) |
-| `THREADS_TOOLSETS` | comma separated subset of `research,accounts,comments,writing` (default all) |
+| `THREADS_TOOLSETS` | comma separated subset of `research,accounts,comments,writing,leads,news` (default all) |
 | `THREADS_CONFIRM` | `1` (default) ask before paid calls, `0` do not |
 | `THREADS_HELPERS` | `1` adds balance/price/capabilities to a lone accounts, comments or writing server |
 | `THREADS_DATA_DIR` | folder for exports and caches |
+| `THREADS_LEADS_FILE` | path of the Excel lead base (default `leads.xlsx` in the data folder) |
 
 The key can also live in a `.env` file in the working directory or in `~/.config/threads-mcp/.env`.
 

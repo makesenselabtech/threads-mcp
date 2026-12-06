@@ -16,6 +16,7 @@ from typing import Any
 from datetime import datetime, timedelta, timezone
 
 from threads_mcp.client import get_post, get_post_comments, get_user_posts
+from threads_mcp.plan import COMMENTS_WINDOW
 from threads_mcp.posts import num, unwrap
 from threads_mcp.search import API_ERRORS
 from threads_mcp.settings import EXPORT_DIR
@@ -123,12 +124,12 @@ def _post_view(post: dict[str, Any]) -> dict[str, Any]:
 
 
 def _load_sample(api_key: str, comment_url: str) -> dict[str, Any]:
-    mine = _post_view(unwrap((get_post(api_key, comment_url).get("data") or {})))
+    mine = _post_view(unwrap(get_post(api_key, comment_url).get("data") or {}))
     sample = {"comment_url": comment_url, "my_comment": mine["text"], "my_comment_likes": mine["likes"],
               "parent_url": mine["in_reply_to_url"], "parent_author": mine["in_reply_to_username"],
               "parent_text": None}
     if mine["in_reply_to_url"]:
-        parent = _post_view(unwrap((get_post(api_key, mine["in_reply_to_url"]).get("data") or {})))
+        parent = _post_view(unwrap(get_post(api_key, mine["in_reply_to_url"]).get("data") or {}))
         sample["parent_text"] = parent["text"]
         sample["parent_author"] = parent["author"] or sample["parent_author"]
     return sample
@@ -193,7 +194,7 @@ def comment_context(api_key: str, post_url: str, my_comment_urls: str = "", *, s
     replies_error = None
     if replies_to_show > 0:
         try:
-            body = get_post_comments(api_key, target_url, limit=50)
+            body = get_post_comments(api_key, target_url, limit=COMMENTS_WINDOW)
             credits += 1
             replies = [c.get("comment") or c for c in (body.get("data") or {}).get("items") or []]
         except (*API_ERRORS, ValueError) as exc:

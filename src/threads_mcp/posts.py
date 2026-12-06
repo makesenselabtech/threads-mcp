@@ -24,6 +24,11 @@ AUTHOR_COLUMNS = ["username", "profile_url", "likes", "comments", "engagement",
                   "verified", "private", "best_post"]
 
 
+def profile_url(username: str) -> str:
+    """Public profile link of a Threads username (with or without @)."""
+    return f"https://www.threads.com/@{str(username).lstrip('@')}"
+
+
 def num(value: Any) -> int:
     """API counters are nullable; None / junk counts as 0."""
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
@@ -122,7 +127,7 @@ def aggregate_authors(posts: list[dict[str, Any]]) -> list[dict[str, Any]]:
         a["engagement"] += eng
         if eng > a["best_post_engagement"]:
             a["best_post"], a["best_post_engagement"] = p.get("url"), eng
-    rows = [{"username": n, "profile_url": f"https://www.threads.com/@{n}", **v} for n, v in agg.items()]
+    rows = [{"username": n, "profile_url": profile_url(n), **v} for n, v in agg.items()]
     rows.sort(key=lambda r: r["engagement"], reverse=True)
     return rows
 

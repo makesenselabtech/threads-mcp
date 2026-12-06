@@ -19,7 +19,7 @@ threads-mcp --check                                                      # needs
 
 ## Layout
 
-See `src/threads_mcp/__init__.py`. A new tool goes into the toolset module it belongs to (`server_<toolset>.py`, decorated with `@TOOLSET.tool`); a new toolset needs a module, an entry in `TOOLSET_MODULES`, an instruction file and a test in `tests/test_servers.py`.
+See `src/threads_mcp/__init__.py`. A new tool goes into the toolset module it belongs to (`server_<toolset>.py`): `@TOOLSET.tool` for a paid tool (goes through the spending guard), `@TOOLSET.free` for a free local one, `@TOOLSET.free_remote` for a free one that reads the open web; a new toolset needs a module, an entry in `TOOLSET_MODULES`, an instruction file and a test in `tests/test_servers.py`.
 
 ## Releasing (maintainer)
 

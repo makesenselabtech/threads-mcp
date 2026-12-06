@@ -63,6 +63,33 @@ def next_steps(tool: str, result: dict[str, Any], available: set[str] | None = N
     elif tool == "threads_style_profile":
         add("Describe the voice back in 4-6 plain points and ask whether it feels right.")
         add("Offer to write post drafts in this voice (threads_post_brief): ask the date window and what to search.", "threads_post_brief")
+    elif tool == "threads_leads_collect":
+        add("Report: posts and comments found, how many rows were new, duplicates skipped, new people, the file path, the cost and what was not covered (sampled search window; at most 50 comments per post).")
+        if result.get("wrote_fallback_file"):
+            add("The main file could not be written (open in Excel?): tell the user the rows are in the fallback file and must be merged or renamed.")
+        if not result.get("comments_found"):
+            add("No comments were collected: offer a longer window, more posts (posts_limit) or other words or tags.")
+        else:
+            add("Offer to sort by purchase_intent in Excel, or to run another campaign (another topic or window; it goes into the same file).")
+            add(*_ENRICH_OFFER)
+        add("These are public comments of real people: nothing is sent or followed for the user.")
+    elif tool == "threads_news_fetch":
+        add("Show the strongest stories (headlines translated into the user's language, how many outlets, source links) and let the user pick the occasion.")
+        if result.get("sources_failed"):
+            add("Some sources failed (see sources_failed): say which, the rest was read.")
+        if not result.get("stories_found"):
+            add("Nothing found: offer a longer window, a lower min_outlets or other keywords.")
+        else:
+            add("Offer to write 3-5 post drafts about the chosen story: ask whose style, then call threads_style_profile (1 credit, cached 24 h) for the voice. Facts only from the items, cite the link, never invent details.", "threads_style_profile")
+            add("Offer a post that combines the story with the best Threads posts of the topic (threads_post_brief).", "threads_post_brief")
+        add("State that nothing is posted: the user publishes it.")
+    elif tool == "threads_trends_now":
+        add("Show the trends (translated into the user's language, with the rounded search counts) and let the user pick the one to write about; say it is a snapshot of right now, not a window.")
+        if not result.get("trends_found"):
+            add("Nothing came back: say so and offer another country code.")
+        else:
+            add("Offer 3-5 light, non-expert drafts that use the trend as context to catch attention: ask whose style, then call threads_style_profile (1 credit, cached 24 h) for the voice. Facts only from the linked articles, cite them, never invent details; stay out of tragedies and sensitive events.", "threads_style_profile")
+        add("State that nothing is posted: the user publishes it.")
     elif tool == "threads_post_comments":
         add(*_COMMENT_OFFER)
     elif tool == "threads_enrich_authors":

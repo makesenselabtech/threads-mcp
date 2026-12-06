@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "threads-socialcrawl-mcp"
-version = "0.2.0"
+version = "0.3.0"
 description = "MCP server for public Threads data via SocialCrawl: search posts, price every call first, draft comments and new posts in a chosen account's voice."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,7 +24,8 @@ classifiers = [
 dependencies = ["requests>=2.31", "python-dotenv>=1.0", "mcp>=2.3"]
 
 [project.optional-dependencies]
-dev = ["build", "twine"]
+xlsx = ["openpyxl>=3.1"]
+dev = ["build", "twine", "openpyxl>=3.1", "ruff"]
 
 [project.urls]
 Homepage = "https://github.com/makesenselabtech/threads-mcp"
@@ -37,9 +38,19 @@ threads-mcp-research = "threads_mcp.cli:main_research"
 threads-mcp-accounts = "threads_mcp.cli:main_accounts"
 threads-mcp-comments = "threads_mcp.cli:main_comments"
 threads-mcp-writing = "threads_mcp.cli:main_writing"
+threads-mcp-leads = "threads_mcp.cli:main_leads"
+threads-mcp-news = "threads_mcp.cli:main_news"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/threads_mcp"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/threads_mcp", "tests", "README.md", "README.ru.md", "CHANGELOG.md", "LICENSE", ".env.example"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E7", "E9", "B", "UP", "SIM", "C4", "PIE", "RET"]
+ignore = ["E701", "E702", "UP007", "SIM108", "SIM117", "RET504"]

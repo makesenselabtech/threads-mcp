@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from threads_mcp.mcp_common import API_KEY, Toolset, error_payload, gated
+from threads_mcp.mcp_common import API_KEY, Toolset, gated
 from threads_mcp.writing import estimate_post_brief, estimate_style_profile, post_brief, style_profile
 
 TOOLSET = Toolset("writing")
@@ -73,16 +73,8 @@ def threads_post_brief(
         dry_run: True = only the credit estimate and the balance (free).
         confirmed: Leave False. Set True only after the user has seen the balance and estimate and said yes.
     """
-    args = dict(style_handle=style_handle, query=query, hashtags=hashtags, topic_tag=topic_tag, topic_match=topic_match, days=days,
-                start_date=start_date, end_date=end_date, mode=mode, min_engagement=min_engagement, posts_limit=posts_limit,
-                max_credits=max_credits)
+    args = {"style_handle": style_handle, "query": query, "hashtags": hashtags, "topic_tag": topic_tag, "topic_match": topic_match, "days": days,
+                "start_date": start_date, "end_date": end_date, "mode": mode, "min_engagement": min_engagement, "posts_limit": posts_limit,
+                "max_credits": max_credits}
     return gated("threads_post_brief", lambda: estimate_post_brief(**args), lambda: post_brief(API_KEY, **args),
                  confirmed=confirmed, dry_run=dry_run)
-
-
-def main() -> None:
-    run_server(build_server(["writing"], name="threads-writing"))
-
-
-if __name__ == "__main__":
-    main()

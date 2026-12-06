@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from threads_mcp.mcp_common import API_KEY, build_server, gated, Toolset
+from threads_mcp.mcp_common import API_KEY, gated, Toolset
 from threads_mcp.style import comment_context, estimate_comment_context
 
 TOOLSET = Toolset("comments")
@@ -44,11 +44,3 @@ def threads_comment_context(
         lambda: comment_context(API_KEY, post_url, my_comment_urls, style_handle=style_handle, replies_to_show=replies_to_show),
         confirmed=confirmed, dry_run=dry_run,
     )
-
-
-def main() -> None:
-    run_server(build_server(["comments"], name="threads-comments"))
-
-
-if __name__ == "__main__":
-    main()

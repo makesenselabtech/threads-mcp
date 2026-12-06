@@ -1,7 +1,7 @@
 """
 Shared base of the Threads MCP server(s).
 
-The tools live in three toolsets (research, accounts, comments: one module each). `build_server` assembles
+The tools live in toolsets (research, accounts, comments, writing, leads, news: one module each). `build_server` assembles
 any combination into one MCP server, so the same code runs as a single `threads` server or as separate
 ones. This module holds what every combination needs and must behave identically in all of them:
 
@@ -20,7 +20,8 @@ import inspect
 import logging
 import os
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any
+from collections.abc import Callable, Iterable
 
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.types import ToolAnnotations
@@ -42,6 +43,8 @@ TOOLSET_MODULES = {
     "accounts": "threads_mcp.server_accounts",
     "comments": "threads_mcp.server_comments",
     "writing": "threads_mcp.server_writing",
+    "leads": "threads_mcp.server_leads",
+    "news": "threads_mcp.server_news",
 }
 AVAILABLE: set[str] = set()   # tool names of the server being run; next_steps only offers these
 _INSTRUCTIONS = Path(__file__).resolve().parent / "instructions"
@@ -57,10 +60,20 @@ class Toolset:
 
     def __init__(self, name: str):
         self.name = name
-        self.tools: list[Callable[..., Any]] = []
+        self.tools: list[Callable[..., Any]] = []   # paid tools: go through the spending guard
+        self.free_tools: list[Callable[..., Any]] = []   # free local tools: no guard
+        self.free_remote_tools: list[Callable[..., Any]] = []   # free tools that read the open web (no credits): no guard
 
     def tool(self, fn: Callable[..., Any]) -> Callable[..., Any]:
         self.tools.append(fn)
+        return fn
+
+    def free(self, fn: Callable[..., Any]) -> Callable[..., Any]:
+        self.free_tools.append(fn)
+        return fn
+
+    def free_remote(self, fn: Callable[..., Any]) -> Callable[..., Any]:
+        self.free_remote_tools.append(fn)
         return fn
 
 
@@ -188,8 +201,13 @@ def build_server(toolsets: Iterable[str] | None = None, name: str = "threads") -
         mcp.add_tool(with_elicitation(fn) if guarded else fn, annotations=annotations)
 
     for key in chosen:
-        for fn in importlib.import_module(TOOLSET_MODULES[key]).TOOLSET.tools:
+        toolset = importlib.import_module(TOOLSET_MODULES[key]).TOOLSET
+        for fn in toolset.tools:
             add(fn, PAID, guarded=True)
+        for fn in toolset.free_tools:
+            add(fn, FREE_LOCAL)
+        for fn in toolset.free_remote_tools:
+            add(fn, FREE_REMOTE)
 
     if _wants_helpers(chosen):
         add(threads_balance, FREE_REMOTE)

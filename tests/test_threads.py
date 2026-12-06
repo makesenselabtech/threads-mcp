@@ -2,20 +2,17 @@
 Offline tests for the Threads search stack (no network, no credits).
 
 Run from the project root:
-    .venv/bin/python -m unittest discover -s threads/tests -t . -v
+    python -m unittest discover -s tests -v
 """
 
 from __future__ import annotations
 
 import csv
 import shutil
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import requests  # noqa: E402
 

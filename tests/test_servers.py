@@ -3,8 +3,6 @@ import unittest
 from unittest import mock
 
 import threads_mcp.mcp_common as common
-import threads_mcp.server_accounts as acc
-import threads_mcp.server_comments as com
 import threads_mcp.server_research as res
 from threads_mcp.help import capabilities
 from threads_mcp.next_steps import next_steps
@@ -17,6 +15,8 @@ OWN = {
     "accounts": {"threads_search_users", "threads_enrich_authors"},
     "comments": {"threads_comment_context"},
     "writing": {"threads_post_brief", "threads_style_profile"},
+    "leads": {"threads_leads_collect", "threads_leads_summary"},
+    "news": {"threads_news_fetch", "threads_news_sources", "threads_trends_now"},
 }
 
 
@@ -30,11 +30,13 @@ class ToolsetTests(unittest.TestCase):
         self.assertEqual(set(tools(["accounts"])), OWN["accounts"])                  # no duplicates when run alone
         self.assertEqual(set(tools(["comments"])), OWN["comments"])
         self.assertEqual(set(tools(["writing"])), OWN["writing"])
+        self.assertEqual(set(tools(["leads"])), OWN["leads"])
+        self.assertEqual(set(tools(["news"])), OWN["news"])
 
     def test_all_toolsets_in_one_server_have_helpers_once(self):
         names = list(tools())
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(set(names), FREE | OWN["research"] | OWN["accounts"] | OWN["comments"] | OWN["writing"])
+        self.assertEqual(set(names), FREE | OWN["research"] | OWN["accounts"] | OWN["comments"] | OWN["writing"] | OWN["leads"] | OWN["news"])
 
     def test_unknown_toolset_is_refused(self):
         with self.assertRaises(ValueError):
@@ -71,8 +73,8 @@ class ToolsetTests(unittest.TestCase):
         self.assertEqual(set(c["can"]), {"comments"})
         self.assertIn("research", c["not_connected_here"]["toolsets"])
         self.assertNotIn("comments", c["not_connected_here"]["toolsets"])
-        self.assertNotIn("not_connected_here", capabilities("", ["research", "accounts", "comments", "writing"]))
-        self.assertEqual(set(capabilities()["can"]), {"search", "comments", "authors", "writing"})
+        self.assertNotIn("not_connected_here", capabilities("", ["research", "accounts", "comments", "writing", "leads", "news"]))
+        self.assertEqual(set(capabilities()["can"]), {"search", "comments", "authors", "writing", "leads", "news"})
 
 
 class ModeTests(unittest.TestCase):

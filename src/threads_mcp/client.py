@@ -22,6 +22,15 @@ import requests
 from threads_mcp.transport import SocialCrawlError, get_json
 from threads_mcp.settings import BALANCE_URL, POST_COMMENTS_URL, POST_URL, USER_POSTS_URL, SEARCH_URL, SEARCH_USERS_URL
 
+def _call(api_key: str, url: str, params: dict[str, str]) -> dict[str, Any]:
+    """One GET to a SocialCrawl endpoint: parsed JSON, or SocialCrawlError when the API says success=false."""
+    with requests.Session() as session:
+        body = get_json(session, api_key, url, params)
+    if not body.get("success"):
+        raise SocialCrawlError(body.get("error", {}))
+    return body
+
+
 __all__ = ["search_posts", "get_post_comments", "get_post", "get_user_posts", "search_users", "get_balance", "SocialCrawlError"]
 
 
@@ -69,11 +78,7 @@ def search_posts(
         "judgments": judgments,
     }
 
-    with requests.Session() as session:
-        body = get_json(session, api_key, SEARCH_URL, params)
-
-    if not body.get("success"):
-        raise SocialCrawlError(body.get("error", {}))
+    body = _call(api_key, SEARCH_URL, params)
 
     return body
 
@@ -103,11 +108,7 @@ def get_post_comments(
         "trim": "true" if trim else "",
     }
 
-    with requests.Session() as session:
-        body = get_json(session, api_key, POST_COMMENTS_URL, params)
-
-    if not body.get("success"):
-        raise SocialCrawlError(body.get("error", {}))
+    body = _call(api_key, POST_COMMENTS_URL, params)
 
     return body
 
@@ -119,10 +120,7 @@ def get_post(api_key: str, url: str) -> dict[str, Any]:
     """
     if not url:
         raise ValueError("url is required")
-    with requests.Session() as session:
-        body = get_json(session, api_key, POST_URL, {"url": url})
-    if not body.get("success"):
-        raise SocialCrawlError(body.get("error", {}))
+    body = _call(api_key, POST_URL, {"url": url})
     return body
 
 
@@ -134,10 +132,7 @@ def get_user_posts(api_key: str, handle: str) -> dict[str, Any]:
     handle = (handle or "").strip().lstrip("@")
     if not handle:
         raise ValueError("handle is required")
-    with requests.Session() as session:
-        body = get_json(session, api_key, USER_POSTS_URL, {"handle": handle})
-    if not body.get("success"):
-        raise SocialCrawlError(body.get("error", {}))
+    body = _call(api_key, USER_POSTS_URL, {"handle": handle})
     return body
 
 
@@ -162,11 +157,7 @@ def search_users(
         "limit": str(limit),
     }
 
-    with requests.Session() as session:
-        body = get_json(session, api_key, SEARCH_USERS_URL, params)
-
-    if not body.get("success"):
-        raise SocialCrawlError(body.get("error", {}))
+    body = _call(api_key, SEARCH_USERS_URL, params)
 
     return body
 
@@ -178,10 +169,7 @@ def get_balance(api_key: str) -> dict[str, Any]:
     show: balance, credits_per_day and days_left (burn over the last 14 days).
     The response's top-up / checkout links are deliberately dropped.
     """
-    with requests.Session() as session:
-        body = get_json(session, api_key, BALANCE_URL, {})
-    if not body.get("success"):
-        raise SocialCrawlError(body.get("error", {}))
+    body = _call(api_key, BALANCE_URL, {})
     data = body.get("data") or {}
     runway = data.get("runway") or {}
     return {

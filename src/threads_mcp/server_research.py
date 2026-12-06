@@ -233,11 +233,11 @@ def threads_browse_posts(
         dry_run: True = return only the credit estimate and the account balance, no search.
         confirmed: Leave False. Without it nothing is run: you get the balance and the estimate. Set True only after the user has seen them and said yes.
     """
-    args = dict(
-        days=days, end_date=end_date, start_date=start_date, topic_tag=topic_tag, topic_match=topic_match,
-        limit=limit, cursor=cursor, coverage=coverage, max_pages=max_pages, target_matches=target_matches,
-        max_credits=max_credits, min_engagement=min_engagement, save_csv=save_csv,
-    )
+    args = {
+        "days": days, "end_date": end_date, "start_date": start_date, "topic_tag": topic_tag, "topic_match": topic_match,
+        "limit": limit, "cursor": cursor, "coverage": coverage, "max_pages": max_pages, "target_matches": target_matches,
+        "max_credits": max_credits, "min_engagement": min_engagement, "save_csv": save_csv,
+    }
     return gated(
         "threads_browse_posts",
         lambda: browse_posts(API_KEY, query, **args, dry_run=True),
@@ -304,22 +304,14 @@ def threads_top_posts(
         dry_run: True = return only the credit estimate (search + replies) and the account balance, no calls.
         confirmed: Leave False. Without it nothing is run: you get the balance and the estimate. Set True only after the user has seen them and said yes.
     """
-    args = dict(
-        days=days, end_date=end_date, rank_by=rank_by, posts_limit=posts_limit,
-        comments_per_post=comments_per_post, search_limit=search_limit, search_pages=search_pages,
-        coverage=coverage, topic_tag=topic_tag, topic_match=topic_match, max_credits=max_credits,
-    )
+    args = {
+        "days": days, "end_date": end_date, "rank_by": rank_by, "posts_limit": posts_limit,
+        "comments_per_post": comments_per_post, "search_limit": search_limit, "search_pages": search_pages,
+        "coverage": coverage, "topic_tag": topic_tag, "topic_match": topic_match, "max_credits": max_credits,
+    }
     return gated(
         "threads_top_posts",
         lambda: get_top_posts_with_comments(API_KEY, query, **args, dry_run=True),
         lambda: get_top_posts_with_comments(API_KEY, query, **args),
         confirmed=confirmed, dry_run=dry_run,
     )
-
-
-def main() -> None:
-    run_server(build_server(["research"], name="threads-research"))
-
-
-if __name__ == "__main__":
-    main()

@@ -21,7 +21,7 @@ from typing import Any
 
 from threads_mcp.client import get_post_comments
 from threads_mcp.costs import estimate_cost, estimate_top_posts_cost
-from threads_mcp.plan import DEFAULT_MAX_CREDITS
+from threads_mcp.plan import COMMENTS_WINDOW, DEFAULT_MAX_CREDITS
 from threads_mcp.posts import num
 from threads_mcp.search import API_ERRORS, deep_search
 
@@ -34,10 +34,8 @@ RANK_BY_OPTIONS: dict[str, Any] = {
     "likes_comments_shares": lambda p: num(p.get("likes")) + num(p.get("comments")) + num(p.get("shares")),
 }
 
-# post/comments has one fixed reply window (no cursor); always pull the
-# largest one so ranking by likes picks the true top replies, not just
-# whichever ones Threads happened to return first.
-_MAX_COMMENTS_WINDOW = 50
+# post/comments has one fixed reply window (no cursor): always pull the largest one so ranking by likes picks the true
+# top replies, not just whichever ones Threads happened to return first.
 
 _DATE_WINDOW_NOTE = (
     '"Today" is the current calendar date in UTC, not the caller\'s local '
@@ -176,8 +174,8 @@ def get_top_posts_with_comments(
         raise ValueError(f"rank_by must be one of {sorted(RANK_BY_OPTIONS)}, got {rank_by!r}")
     if posts_limit < 1:
         raise ValueError("posts_limit must be at least 1")
-    if not 0 <= comments_per_post <= _MAX_COMMENTS_WINDOW:
-        raise ValueError(f"comments_per_post must be between 0 and {_MAX_COMMENTS_WINDOW}")
+    if not 0 <= comments_per_post <= COMMENTS_WINDOW:
+        raise ValueError(f"comments_per_post must be between 0 and {COMMENTS_WINDOW}")
     if search_pages < 1:
         raise ValueError("search_pages must be at least 1")
 
@@ -225,22 +223,25 @@ def get_top_posts_with_comments(
             entry["top_comments"] = []
             continue
         try:
-            body = get_post_comments(api_key, post["url"], limit=_MAX_COMMENTS_WINDOW)
+            body = get_post_comments(api_key, post["url"], limit=COMMENTS_WINDOW)
         except (*API_ERRORS, ValueError) as exc:
             entry["top_comments"], entry["comments_error"] = [], str(exc)
             continue
         credits_used += num(body.get("credits_used"))
-        comments = [c.get("comment") or c for c in (body.get("data") or {}).get("items") or []]
-        comments.sort(key=lambda c: num((c.get("engagement") or {}).get("likes")), reverse=True)
+        pairs = [(it.get("comment") or it, it.get("computed") or {}) for it in (body.get("data") or {}).get("items") or []]
+        pairs.sort(key=lambda pair: num((pair[0].get("engagement") or {}).get("likes")), reverse=True)
         entry["top_comments"] = [
             {
                 "rank": c_rank,
                 "author": (c.get("author") or {}).get("username"),
                 "text": c.get("text"),
+                "url": c.get("url"),
                 "published_at": c.get("published_at"),
                 "engagement": c.get("engagement") or {},
+                "language": computed.get("language"),
+                "purchase_intent": ((computed.get("labels") or {}).get("purchase_intent") or {}).get("p"),
             }
-            for c_rank, c in enumerate(comments[:comments_per_post], start=1)
+            for c_rank, (c, computed) in enumerate(pairs[:comments_per_post], start=1)
         ]
 
     return {

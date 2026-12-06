@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- New toolset `leads`: `threads_leads_collect` collects the commenters under the top posts of a topic (window set by the user) into ONE flat Excel lead base (one row per comment, `campaign` column, comment link, `purchase_intent`, `status`, `notes`); `threads_leads_summary` (free). Re-runs append only; user status/notes are kept and follow the person; unwritable file falls back to a `*.pending-*.xlsx`. Optional dependency: `pip install 'threads-socialcrawl-mcp[xlsx]'`. File path: `THREADS_LEADS_FILE`.
+- New toolset `news` (free, no key): `threads_news_fetch` reads public RSS/Atom feeds and returns the strongest stories of a window the user sets; block `ai` (English: lab blogs, tech press, arXiv, Hacker News with points) and block `serbia` (Serbian outlets, strength = number of different outlets covering the event, Cyrillic and Latin compared equally); `threads_news_sources` lists, adds and removes sources (user file `news_sources.json`). Only public http(s) hosts are fetched (private addresses refused, also on redirects).
+- `threads_trends_now(geo)` (news toolset, free): Google Trends 'trending now' for a country as a SEPARATE source for light, attention-grabbing posts (snapshot of now, about 10 queries with rounded counts and up to 3 explaining articles; not compared with the news).
+- Replies in `threads_top_posts` now carry the comment link, language and `purchase_intent`.
+- Toolsets can have free local tools (no spending guard).
+- Removed leftover dead `main()` functions from the server modules.
+
 ## 0.2.0
 
 - One server with four toolsets: `research` (find posts), `accounts`, `comments`, `writing`; any subset via `THREADS_TOOLSETS` or `--toolsets`.

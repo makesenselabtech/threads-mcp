@@ -7,7 +7,6 @@ When the API changes shape, re-record the fixture and these tests show what brok
 import json
 import unittest
 from pathlib import Path
-from unittest import mock
 
 from threads_mcp import style
 from threads_mcp.posts import compact_post, unwrap

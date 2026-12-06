@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/j4ShPnxK1RZ7CVZFXb6yX7hLn+U</id>
+  <title>arXiv Query: search_query=cat:cs.AI&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-06T16:15:54Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.AI&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>217203</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06322v1</id>
+    <title>Agentic Geometric Perception</title>
+    <updated>2026-12-03T18:59:57Z</updated>
+    <link href="https://arxiv.org/abs/2612.06322v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06322v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T18:59:57Z</published>
+    <arxiv:comment>Project page: https://agentic-geometric-perception.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Seokju Cho</name>
+    </author>
+    <author>
+      <name>Chan Hee Song</name>
+    </author>
+    <author>
+      <name>Abhishek Badki</name>
+    </author>
+    <author>
+      <name>Hang Su</name>
+    </author>
+    <author>
+      <name>Bowen Wen</name>
+    </author>
+    <author>
+      <name>Ryo Hachiuma</name>
+    </author>
+    <author>
+      <name>Byung-Kwan Lee</name>
+    </author>
+    <author>
+      <name>Siyi Chen</name>
+    </author>
+    <author>
+      <name>Valts Blukis</name>
+    </author>
+    <author>
+      <name>Chiao-An Yang</name>
+    </author>
+    <author>
+      <name>Sifei Liu</name>
+    </author>
+    <author>
+      <name>Stan Birchfield</name>
+    </author>
+    <author>
+      <name>Jan Kautz</name>
+    </author>
+    <author>
+      <name>Seungryong Kim</name>
+    </author>
+    <author>
+      <name>Yu-Chiang Frank Wang</name>
+    </author>
+    <author>
+      <name>Min-Hung Chen</name>
+    </author>
+  </entry><entry>
+    <id>http://arxiv.org/abs/2612.06318v1</id>
+    <title>LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</title>
+    <updated>2026-12-03T18:59:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.06318v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06318v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T18:59:52Z</published>
+    <arxiv:comment>Project page: https://samynhn.github.io/LiteCa/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Mian-Heng Shan</name>
+    </author>
+    <author>
+      <name>Cheng-De Fan</name>
+    </author>
+    <author>
+      <name>Cheng-Yu Yang</name>
+    </author>
+    <author>
+      <name>Cheng-Kuan Lin</name>
+    </author>
+    <author>
+      <name>Yu-Chee Tseng</name>
+    </author>
+    <author>
+      <name>Yu-Lun Liu</name>
+    </author>
+  </entry><entry>
+    <id>http://arxiv.org/abs/2612.06312v1</id>
+    <title>Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours</title>
+    <updated>2026-12-03T18:59:23Z</updated>
+    <link href="https://arxiv.org/abs/2612.06312v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06312v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typically highly expensive to train, which can often limit open-source research to fine-tuning of existing models or inference-time approaches with limited flexibility. In this work, we introduce WDDQ, a computationally efficient training recipe for a world model for Minecraft. In particular, we develop an autoencoder with a highly compressed latent space, a high-fidelity causal diffusion decoder, and a world model architecture combining an efficient masked predictor with a diffusion model that generates latent frames conditional on predictor outputs. Using this recipe, we train a world model that outperforms existing open-source models while training from scratch using less than 50 GPU hours. Unlike prior work, we accomplish this without distilling pretrained visual encoders, overfitting on specific scenes, or leveraging privileged information about 3D positions or geometry</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T18:59:23Z</published>
+    <arxiv:comment>Project page: http://plan-lab.github.io/wddq</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jerry Xiong</name>
+    </author>
+    <author>
+      <name>Ying Shen</name>
+    </author>
+    <author>
+      <name>Ismini Lourentzou</name>
+    </author>
+  </entry></feed>
