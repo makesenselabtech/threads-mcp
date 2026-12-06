@@ -17,7 +17,7 @@ You use **your own SocialCrawl account and balance**. Nothing goes through the a
 
 ## Quick start (5 minutes)
 
-1. Register at [socialcrawl.dev](https://www.socialcrawl.dev), top up the balance and copy your API key (`sc_...`).
+1. Register at [socialcrawl.dev](https://www.socialcrawl.dev/?ref=U8XT5B97) (referral link: the author gets credits if you buy a pack; the price is the same for you), top up the balance and copy your API key (`sc_...`).
 2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (or use `pip install threads-socialcrawl-mcp`).
 3. Check your setup (free, reads the balance only):
    ```bash
