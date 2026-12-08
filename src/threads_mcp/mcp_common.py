@@ -1,7 +1,7 @@
 """
 Shared base of the Threads MCP server(s).
 
-The tools live in toolsets (research, accounts, comments, writing, leads, news: one module each). `build_server` assembles
+The tools live in toolsets (research, accounts, comments, writing, leads, news, linkedin: one module each). `build_server` assembles
 any combination into one MCP server, so the same code runs as a single `threads` server or as separate
 ones. This module holds what every combination needs and must behave identically in all of them:
 
@@ -45,6 +45,7 @@ TOOLSET_MODULES = {
     "writing": "threads_mcp.server_writing",
     "leads": "threads_mcp.server_leads",
     "news": "threads_mcp.server_news",
+    "linkedin": "threads_mcp.server_linkedin",
 }
 AVAILABLE: set[str] = set()   # tool names of the server being run; next_steps only offers these
 _INSTRUCTIONS = Path(__file__).resolve().parent / "instructions"

@@ -50,11 +50,12 @@ MCP-сервер, который позволяет Claude (или другом�
 | `accounts` | `threads_search_users`, `threads_enrich_authors` | подписчики и био |
 | `comments` | `threads_comment_context` | материал для комментария в выбранном стиле |
 | `writing` | `threads_post_brief`, `threads_style_profile` | материал для новых постов в выбранном стиле |
+| `linkedin` | `threads_linkedin_top_posts`, `threads_linkedin_hiring_posts` | что обсуждают в LinkedIn (топ постов темы) и кто нанимает (посты в лист `Hiring` Excel-файла) |
 | `leads` | `threads_leads_collect`, `threads_leads_summary` | комментаторы под топ-постами темы → одна плоская Excel-база лидов |
 | `news` | `threads_news_fetch`, `threads_trends_now`, `threads_news_sources` | бесплатные новостные ленты как поводы для постов (AI по-английски; Сербия по числу изданий) |
 
 Бесплатные помощники в каждом сервере (по одному): `threads_balance`, `threads_price_list`, `threads_capabilities`.
-Каждый набор можно запускать отдельно: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`, `threads-mcp-leads`, `threads-mcp-news`.
+Каждый набор можно запускать отдельно: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`, `threads-mcp-leads`, `threads-mcp-news`, `threads-mcp-linkedin`.
 
 ### Новости (бесплатно)
 
@@ -62,7 +63,11 @@ MCP-сервер, который позволяет Claude (или другом�
 
 ### База лидов (Excel)
 
-`threads_leads_collect(campaign, days, query | topic_tag, ...)` берёт самые популярные посты темы за выбранный вами период, собирает всех, кто под ними комментировал, и **дописывает** их в один Excel-файл (один плоский лист, одна строка на комментарий: ник, ссылка на профиль, текст и ссылка на комментарий, лайки, `purchase_intent`, пост, кампания, даты, `status`, `notes`). Повторный запуск добавляет только новые комментарии; ваши `status` и `notes` не перезаписываются и следуют за человеком; колонки можно переставлять и добавлять свои. Нужна необязательная поддержка Excel: `pip install 'threads-socialcrawl-mcp[xlsx]'` (с uvx: `--with openpyxl`). Файл `leads.xlsx` лежит в папке данных, путь меняется через `THREADS_LEADS_FILE`. Это публичные комментарии реальных людей: храните файл приватно и до любых контактов проверьте правила Threads и местный закон о персональных данных.
+`threads_leads_collect(campaign, days, query | topic_tag, ...)` берёт самые популярные посты темы за выбранный вами период, собирает всех, кто под ними комментировал, и **дописывает** их в один Excel-файл (один плоский лист, одна строка на комментарий: ник, ссылка на профиль, текст и ссылка на комментарий, лайки, `purchase_intent`, пост, кампания, даты, `status`, `notes`). Повторный запуск добавляет только новые комментарии; ваши `status` и `notes` не перезаписываются и следуют за человеком; колонки можно переставлять и добавлять свои. Нужна необязательная поддержка Excel: `pip install 'threads-socialcrawl-mcp[xlsx]'` (с uvx: `--with openpyxl`). Файл `leads.xlsx` лежит в папке данных, путь меняется через `THREADS_LEADS_FILE`. 
+
+**LinkedIn.** `threads_linkedin_top_posts(query, days)` читает публичные посты LinkedIn по теме (поиск LinkedIn не умеет сортировать по популярности, поэтому топ выбирается из прочитанных постов) и возвращает самые вовлекающие. `threads_linkedin_hiring_posts(campaign, query, days)` находит посты, где нанимают, и дописывает их в лист `Hiring` того же Excel-файла (автор, должность, полный текст, ссылка на пост, ссылки из поста, язык, лайки, комментарии, дата, `status`, `notes`). Роль, регион и язык нигде не прописываются: вы называете их в чате, а модель собирает запрос (`OR` для синонимов и языков). Цена: 1 кредит за 5 возвращённых постов. Только посты: без профилей, компаний и почты.
+
+Это публичные комментарии реальных людей: храните файл приватно и до любых контактов проверьте правила Threads и местный закон о персональных данных.
 
 ### Режимы поиска
 
@@ -101,7 +106,7 @@ MCP-сервер, который позволяет Claude (или другом�
 | Переменная | Значение |
 |---|---|
 | `SOCIALCRAWL_API_KEY` | ваш ключ SocialCrawl (обязательно) |
-| `THREADS_TOOLSETS` | подмножество `research,accounts,comments,writing,leads,news` через запятую (по умолчанию все) |
+| `THREADS_TOOLSETS` | подмножество `research,accounts,comments,writing,leads,news,linkedin` через запятую (по умолчанию все) |
 | `THREADS_CONFIRM` | `1` (по умолчанию) спрашивать перед платным вызовом, `0` не спрашивать |
 | `THREADS_HELPERS` | `1` добавляет balance/price/capabilities в одиночный сервер accounts, comments или writing |
 | `THREADS_DATA_DIR` | папка для выгрузок и кэшей |

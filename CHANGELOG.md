@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New toolset `linkedin` (LinkedIn posts through SocialCrawl `search/posts`, 1 credit per 5 posts): `threads_linkedin_top_posts` (what is discussed: the top is ranked here by likes + comments, off-topic rows dropped with the free relevance score) and `threads_linkedin_hiring_posts` (posts where people are hiring, appended to the new sheet `Hiring` of the same Excel file; role, region and language come from the chat via the query and `languages`). Posts only, no profiles.
+- Excel file: new sheet `Hiring` (files from 0.3.0 get it on the next write); post text is neutralised against spreadsheet formulas on both sheets; `threads_leads_summary` also reports the hiring rows.
+
 ## 0.3.0
 
 - New toolset `leads`: `threads_leads_collect` collects the commenters under the top posts of a topic (window set by the user) into ONE flat Excel lead base (one row per comment, `campaign` column, comment link, `purchase_intent`, `status`, `notes`); `threads_leads_summary` (free). Re-runs append only; user status/notes are kept and follow the person; unwritable file falls back to a `*.pending-*.xlsx`. Optional dependency: `pip install 'threads-socialcrawl-mcp[xlsx]'`. File path: `THREADS_LEADS_FILE`.

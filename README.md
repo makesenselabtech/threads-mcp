@@ -50,11 +50,12 @@ One server, six toolsets. Run all (default) or pick some: `"env": {"THREADS_TOOL
 | `accounts` | `threads_search_users`, `threads_enrich_authors` | followers and bios |
 | `comments` | `threads_comment_context` | material for a comment in a chosen voice |
 | `writing` | `threads_post_brief`, `threads_style_profile` | material for new posts in a chosen voice |
+| `linkedin` | `threads_linkedin_top_posts`, `threads_linkedin_hiring_posts` | what is discussed on LinkedIn (top posts of a topic) and who is hiring (posts into the sheet `Hiring` of the Excel file) |
 | `leads` | `threads_leads_collect`, `threads_leads_summary` | commenters under the top posts of a topic → one flat Excel lead base |
 | `news` | `threads_news_fetch`, `threads_trends_now`, `threads_news_sources` | free news feeds as occasions for posts (AI in English; Serbia by number of outlets) |
 
 Free helpers in every server (once per server): `threads_balance`, `threads_price_list`, `threads_capabilities`.
-Each toolset can also run alone: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`, `threads-mcp-leads`, `threads-mcp-news`.
+Each toolset can also run alone: `threads-mcp-research`, `threads-mcp-accounts`, `threads-mcp-comments`, `threads-mcp-writing`, `threads-mcp-leads`, `threads-mcp-news`, `threads-mcp-linkedin`.
 
 ### News feeds (free)
 
@@ -62,7 +63,11 @@ Each toolset can also run alone: `threads-mcp-research`, `threads-mcp-accounts`,
 
 ### Lead base (Excel)
 
-`threads_leads_collect(campaign, days, query | topic_tag, ...)` takes the most popular posts of a topic in a window you choose, collects everyone who commented under them and **appends** them to one Excel file (one flat sheet, one row per comment: username, profile link, comment text and link, likes, `purchase_intent`, post, campaign, dates, `status`, `notes`). Re-runs add only new comments; your `status`/`notes` are never overwritten and follow the person; you may reorder columns or add your own. Needs the optional Excel support: `pip install 'threads-socialcrawl-mcp[xlsx]'` (with uvx: `--with openpyxl`). The file is `leads.xlsx` in the data folder; change it with `THREADS_LEADS_FILE`. These are public comments of real people: keep the file private and check the rules of Threads and your local data-protection law before contacting anyone.
+`threads_leads_collect(campaign, days, query | topic_tag, ...)` takes the most popular posts of a topic in a window you choose, collects everyone who commented under them and **appends** them to one Excel file (one flat sheet, one row per comment: username, profile link, comment text and link, likes, `purchase_intent`, post, campaign, dates, `status`, `notes`). Re-runs add only new comments; your `status`/`notes` are never overwritten and follow the person; you may reorder columns or add your own. Needs the optional Excel support: `pip install 'threads-socialcrawl-mcp[xlsx]'` (with uvx: `--with openpyxl`). The file is `leads.xlsx` in the data folder; change it with `THREADS_LEADS_FILE`. 
+
+**LinkedIn.** `threads_linkedin_top_posts(query, days)` reads public LinkedIn posts of a topic (LinkedIn search cannot sort by popularity, so the top is picked from the posts read) and returns the most engaging ones. `threads_linkedin_hiring_posts(campaign, query, days)` finds posts where people are hiring and appends them to the sheet `Hiring` of the same Excel file (author, headline, full text, post link, links inside the post, language, likes, comments, date, `status`, `notes`). Role, region and language are not configured: you say them in the chat and the model builds the query (`OR` for synonyms and languages). Price: 1 credit per 5 posts returned. Posts only: no profiles, companies or emails.
+
+These are public comments of real people: keep the file private and check the rules of Threads and your local data-protection law before contacting anyone.
 
 ### Search modes
 
@@ -101,7 +106,7 @@ Tag search about 1-2 per page · words search 3 per post · a post's replies 1 �
 | Variable | Meaning |
 |---|---|
 | `SOCIALCRAWL_API_KEY` | your SocialCrawl key (required) |
-| `THREADS_TOOLSETS` | comma separated subset of `research,accounts,comments,writing,leads,news` (default all) |
+| `THREADS_TOOLSETS` | comma separated subset of `research,accounts,comments,writing,leads,news,linkedin` (default all) |
 | `THREADS_CONFIRM` | `1` (default) ask before paid calls, `0` do not |
 | `THREADS_HELPERS` | `1` adds balance/price/capabilities to a lone accounts, comments or writing server |
 | `THREADS_DATA_DIR` | folder for exports and caches |

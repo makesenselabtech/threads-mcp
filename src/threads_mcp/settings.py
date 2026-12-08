@@ -39,6 +39,7 @@ POST_COMMENTS_URL = f"{BASE_URL}/v1/threads/post/comments"    # replies on one p
 POST_URL = f"{BASE_URL}/v1/threads/post"                      # one post in full (a reply is a post too)
 USER_POSTS_URL = f"{BASE_URL}/v1/threads/user/posts"          # a profile's recent own posts
 SEARCH_USERS_URL = f"{BASE_URL}/v1/threads/search/users"      # accounts matching a term
+LINKEDIN_SEARCH_POSTS_URL = f"{BASE_URL}/v1/linkedin/search/posts"   # public LinkedIn posts matching a keyword
 BALANCE_URL = f"{BASE_URL}/v1/credits/balance"                # account balance, costs 0 credits
 
 # --- HTTP behaviour ----------------------------------------------------------

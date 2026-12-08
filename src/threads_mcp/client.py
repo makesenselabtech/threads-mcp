@@ -20,7 +20,7 @@ from typing import Any
 import requests
 
 from threads_mcp.transport import SocialCrawlError, get_json
-from threads_mcp.settings import BALANCE_URL, POST_COMMENTS_URL, POST_URL, USER_POSTS_URL, SEARCH_URL, SEARCH_USERS_URL
+from threads_mcp.settings import BALANCE_URL, LINKEDIN_SEARCH_POSTS_URL, POST_COMMENTS_URL, POST_URL, USER_POSTS_URL, SEARCH_URL, SEARCH_USERS_URL
 
 def _call(api_key: str, url: str, params: dict[str, str]) -> dict[str, Any]:
     """One GET to a SocialCrawl endpoint: parsed JSON, or SocialCrawlError when the API says success=false."""
@@ -31,7 +31,7 @@ def _call(api_key: str, url: str, params: dict[str, str]) -> dict[str, Any]:
     return body
 
 
-__all__ = ["search_posts", "get_post_comments", "get_post", "get_user_posts", "search_users", "get_balance", "SocialCrawlError"]
+__all__ = ["search_linkedin_posts", "search_posts", "get_post_comments", "get_post", "get_user_posts", "search_users", "get_balance", "SocialCrawlError"]
 
 
 def search_posts(
@@ -160,6 +160,32 @@ def search_users(
     body = _call(api_key, SEARCH_USERS_URL, params)
 
     return body
+
+
+def search_linkedin_posts(
+    api_key: str,
+    query: str,
+    *,
+    limit: int = 50,
+    sort_by: str = "",
+    date_posted: str = "",
+    since: str = "",
+    until: str = "",
+    content_type: str = "",
+) -> dict[str, Any]:
+    """Search public LinkedIn posts by keyword.
+
+    GET /v1/linkedin/search/posts. One call reads as many pages as it needs for `limit` posts (1-200, duplicates
+    removed) and is charged 1 credit per 5 posts returned; a first page with no matches is free. `query` accepts
+    AND / OR / NOT (at most 5 operators). sort_by is "relevance" (default) or "date_posted" (not with a #hashtag
+    query). date_posted is past_24h / past_week / past_month; since / until are YYYY-MM-DD. content_type "jobs"
+    keeps only posts LinkedIn marks as job posts. Every row carries free labels and a relevance score.
+    """
+    if not query:
+        raise ValueError("query is required")
+    params = {"query": query, "limit": str(limit), "sort_by": sort_by, "date_posted": date_posted,
+              "since": since, "until": until, "content_type": content_type}
+    return _call(api_key, LINKEDIN_SEARCH_POSTS_URL, params)
 
 
 def get_balance(api_key: str) -> dict[str, Any]:

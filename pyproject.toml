@@ -39,6 +39,7 @@ threads-mcp-accounts = "threads_mcp.cli:main_accounts"
 threads-mcp-comments = "threads_mcp.cli:main_comments"
 threads-mcp-writing = "threads_mcp.cli:main_writing"
 threads-mcp-leads = "threads_mcp.cli:main_leads"
+threads-mcp-linkedin = "threads_mcp.cli:main_linkedin"
 threads-mcp-news = "threads_mcp.cli:main_news"
 
 [tool.hatch.build.targets.wheel]

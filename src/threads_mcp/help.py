@@ -30,6 +30,11 @@ _CAN = {
         "Google Trends 'trending now' for a country (threads_trends_now, free): what people search for right now, as context for light attention-grabbing posts. A separate source, not compared with the news.",
         "Return the strongest stories of a window the user sets, with source links; the model translates headlines and uses them as the occasion for a post (with threads_style_profile for the voice). Sources are editable (threads_news_sources).",
     ],
+    "linkedin": [
+        "What is discussed on LinkedIn: the most engaging public posts of a topic in a window the user sets (LinkedIn search cannot sort by popularity, so the top is picked from posts read: 1 credit per 5 posts).",
+        "Hiring posts: find posts where people are hiring (role, region, language chosen in the chat) and append them to the sheet 'Hiring' of the same Excel file; newest first, links found in the post kept, duplicates skipped.",
+        "Posts only: no profiles, no company data, no emails.",
+    ],
     "authors": [
         "Rank authors of found posts by total likes + comments and export them.",
         "Look up followers and bio of top authors (about 3 credits each).",
@@ -54,6 +59,8 @@ _ROUTES = {
     "what is popular today": ["threads_top_posts for a topic with days=1 (posts plus their top replies)."],
     "comment under a found post": ["threads_comment_context with style_handle (whose voice?), then choose a tone."],
     "collect people from comments (lead base)": ["threads_leads_collect: ask the campaign label, the window in days and what to search; words = real keyword search (3 credits per post), tags are cheap; plus 1 credit per post for its comments. Appends to the Excel file."],
+    "what is discussed on LinkedIn": ["threads_linkedin_top_posts: ask the topic words and the window in days (and a language if it matters); 1 credit per 5 posts read (50 candidates = 10 credits)."],
+    "hiring posts on LinkedIn": ["threads_linkedin_hiring_posts: ask the campaign label, role, region or remote, language(s) and the window in days; build the query with OR for synonyms and languages; 1 credit per 5 posts; appends to the sheet 'Hiring' of the Excel file."],
     "light attention-grabbing post from what is trending": ["threads_trends_now (free): ask the country code (e.g. RS); it is a snapshot of now, not a window; then ask whose style and use threads_style_profile; 3-5 light non-expert drafts, facts only from the linked articles."],
     "post from the news": ["threads_news_fetch (free): ask the block (ai or serbia) and the window in days; then ask whose style and use threads_style_profile (1 credit, cached 24 h) for the voice; write 3-5 drafts; cite the source links, facts only from the items."],
     "write a new post from top posts": ["threads_post_brief: ask whose style, the date window and what to search; words search is real keyword search (3 credits per post), tag searches are cheap; then 3-5 drafts differing in angle and tone."],
@@ -67,14 +74,16 @@ _TOOLSETS = {
     "comments": "draft comments in a chosen account's style",
     "writing": "draft new posts from the top posts of a topic in a window you choose, in a chosen account's style",
     "leads": "collect the commenters under top posts into an Excel lead base",
+    "linkedin": "top LinkedIn posts of a topic and hiring posts into the Excel file (sheet Hiring)",
     "news": "free news feeds (AI in English, Serbia by number of outlets) as occasions for posts",
 }
-_SCOPE_KEYS = {"research": ("search",), "accounts": ("authors",), "comments": ("comments",), "writing": ("writing",), "leads": ("leads",), "news": ("news",)}
+_SCOPE_KEYS = {"research": ("search",), "accounts": ("authors",), "comments": ("comments",), "writing": ("writing",), "leads": ("leads",), "news": ("news",), "linkedin": ("linkedin",)}
 _SCOPE_ROUTES = {
     "research": ("abstract phrase (e.g. 'burnout')", "a specific hashtag", "what is popular today"),
     "comments": ("comment under a found post",),
     "writing": ("write a new post from top posts",),
     "leads": ("collect people from comments (lead base)",),
+    "linkedin": ("what is discussed on LinkedIn", "hiring posts on LinkedIn"),
     "news": ("post from the news", "light attention-grabbing post from what is trending"),
     "accounts": (),
 }

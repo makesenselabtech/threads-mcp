@@ -17,6 +17,7 @@ OWN = {
     "writing": {"threads_post_brief", "threads_style_profile"},
     "leads": {"threads_leads_collect", "threads_leads_summary"},
     "news": {"threads_news_fetch", "threads_news_sources", "threads_trends_now"},
+    "linkedin": {"threads_linkedin_top_posts", "threads_linkedin_hiring_posts"},
 }
 
 
@@ -32,11 +33,12 @@ class ToolsetTests(unittest.TestCase):
         self.assertEqual(set(tools(["writing"])), OWN["writing"])
         self.assertEqual(set(tools(["leads"])), OWN["leads"])
         self.assertEqual(set(tools(["news"])), OWN["news"])
+        self.assertEqual(set(tools(["linkedin"])), OWN["linkedin"])
 
     def test_all_toolsets_in_one_server_have_helpers_once(self):
         names = list(tools())
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(set(names), FREE | OWN["research"] | OWN["accounts"] | OWN["comments"] | OWN["writing"] | OWN["leads"] | OWN["news"])
+        self.assertEqual(set(names), FREE | OWN["research"] | OWN["accounts"] | OWN["comments"] | OWN["writing"] | OWN["leads"] | OWN["news"] | OWN["linkedin"])
 
     def test_unknown_toolset_is_refused(self):
         with self.assertRaises(ValueError):
@@ -73,8 +75,8 @@ class ToolsetTests(unittest.TestCase):
         self.assertEqual(set(c["can"]), {"comments"})
         self.assertIn("research", c["not_connected_here"]["toolsets"])
         self.assertNotIn("comments", c["not_connected_here"]["toolsets"])
-        self.assertNotIn("not_connected_here", capabilities("", ["research", "accounts", "comments", "writing", "leads", "news"]))
-        self.assertEqual(set(capabilities()["can"]), {"search", "comments", "authors", "writing", "leads", "news"})
+        self.assertNotIn("not_connected_here", capabilities("", ["research", "accounts", "comments", "writing", "leads", "news", "linkedin"]))
+        self.assertEqual(set(capabilities()["can"]), {"search", "comments", "authors", "writing", "leads", "news", "linkedin"})
 
 
 class ModeTests(unittest.TestCase):

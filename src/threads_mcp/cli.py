@@ -110,4 +110,5 @@ def cli() -> None:
     raise SystemExit(main())
 
 
-main_research, main_accounts, main_comments, main_writing, main_leads, main_news = (_single(t) for t in ("research", "accounts", "comments", "writing", "leads", "news"))
+main_research, main_accounts, main_comments, main_writing, main_leads, main_news, main_linkedin = (
+    _single(t) for t in ("research", "accounts", "comments", "writing", "leads", "news", "linkedin"))

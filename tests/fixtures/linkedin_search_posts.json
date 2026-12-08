@@ -1,0 +1,209 @@
+{
+ "success": true,
+ "platform": "linkedin",
+ "endpoint": "/v1/linkedin/search/posts",
+ "data": {
+  "items": [
+   {
+    "post": {
+     "id": "7000000000000000001",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7000000000000000001",
+     "content": {
+      "text": "We are hiring a Marketing Manager (remote). Apply: link below",
+      "media_urls": null
+     },
+     "author": {
+      "username": "u001",
+      "display_name": "Ana",
+      "verified": null
+     },
+     "engagement": {
+      "views": null,
+      "likes": 40,
+      "comments": 12,
+      "shares": 5,
+      "saves": null
+     },
+     "published_at": "2026-12-07T10:00:00.000Z",
+     "ext": {
+      "reaction_counts": [],
+      "author_headline": "Head of Talent",
+      "author_followers": 1200,
+      "outbound_links": [
+       "https://example.com/jobs/1",
+       {
+        "url": "https://example.com/apply"
+       }
+      ],
+      "job": {
+       "title": "x"
+      }
+     }
+    },
+    "computed": {
+     "language": "en",
+     "relevance": {
+      "p": 0.95,
+      "sense": "target",
+      "depth": 1.0,
+      "spam": 0.05
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "7000000000000000002",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7000000000000000002",
+     "content": {
+      "text": "Zapošljavamo marketing menadžera u Beogradu",
+      "media_urls": null
+     },
+     "author": {
+      "username": "u002",
+      "display_name": "Marko",
+      "verified": null
+     },
+     "engagement": {
+      "views": null,
+      "likes": 10,
+      "comments": 2,
+      "shares": 0,
+      "saves": null
+     },
+     "published_at": "2026-12-07T10:00:00.000Z",
+     "ext": {
+      "reaction_counts": [],
+      "author_headline": "CEO",
+      "author_followers": 1200
+     }
+    },
+    "computed": {
+     "language": "sr",
+     "relevance": {
+      "p": 0.9,
+      "sense": "target",
+      "depth": 1.0,
+      "spam": 0.05
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "7000000000000000003",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7000000000000000003",
+     "content": {
+      "text": "Our team just went to a concert, so fun",
+      "media_urls": null
+     },
+     "author": {
+      "username": "u003",
+      "display_name": "Eve",
+      "verified": null
+     },
+     "engagement": {
+      "views": null,
+      "likes": 300,
+      "comments": 50,
+      "shares": 20,
+      "saves": null
+     },
+     "published_at": "2026-12-07T10:00:00.000Z",
+     "ext": {
+      "reaction_counts": [],
+      "author_headline": "Designer",
+      "author_followers": 1200
+     }
+    },
+    "computed": {
+     "language": "en",
+     "relevance": {
+      "p": 0.2,
+      "sense": "target",
+      "depth": 1.0,
+      "spam": 0.05
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "7000000000000000002",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7000000000000000002",
+     "content": {
+      "text": "Zapošljavamo marketing menadžera u Beogradu (dup)",
+      "media_urls": null
+     },
+     "author": {
+      "username": "u002",
+      "display_name": "Marko",
+      "verified": null
+     },
+     "engagement": {
+      "views": null,
+      "likes": 10,
+      "comments": 2,
+      "shares": 0,
+      "saves": null
+     },
+     "published_at": "2026-12-07T10:00:00.000Z",
+     "ext": {
+      "reaction_counts": [],
+      "author_headline": "Head of Talent",
+      "author_followers": 1200
+     }
+    },
+    "computed": {
+     "language": "sr",
+     "relevance": {
+      "p": 0.9,
+      "sense": "target",
+      "depth": 1.0,
+      "spam": 0.05
+     }
+    }
+   },
+   {
+    "post": {
+     "id": "7000000000000000004",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7000000000000000004",
+     "content": {
+      "text": "=HYPERLINK(\"http://evil.example\",\"click\") hiring analyst",
+      "media_urls": null
+     },
+     "author": {
+      "username": "u004",
+      "display_name": "Mallory",
+      "verified": null
+     },
+     "engagement": {
+      "views": null,
+      "likes": 5,
+      "comments": 1,
+      "shares": 0,
+      "saves": null
+     },
+     "published_at": "2026-12-07T10:00:00.000Z",
+     "ext": {
+      "reaction_counts": [],
+      "author_headline": "Head of Talent",
+      "author_followers": 1200
+     }
+    },
+    "computed": {
+     "language": "en",
+     "relevance": {
+      "p": 0.8,
+      "sense": "target",
+      "depth": 1.0,
+      "spam": 0.05
+     }
+    }
+   }
+  ],
+  "walk": {
+   "requested": 50,
+   "returned": 5
+  }
+ },
+ "credits_used": 1,
+ "credits_remaining": 900
+}
